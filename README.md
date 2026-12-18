@@ -4,7 +4,7 @@
 ## 10. Implementation of programs using pointer arithmetic.
 # Ex.No:21
   Implement a C program to demonstrate call by value and call by reference by swapping two integers using separate functions.
-# Date : 
+# Date : 01/12/2026
 # Aim:
  To implement a C program that illustrates the difference between call by value and call by reference by swapping two integer variables using two separate functions.
 # Algorithm:
@@ -39,7 +39,51 @@
 ### Step 12: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+// Function for Call by Value
+void swapValue(int a, int b)
+{
+    int temp;
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("Inside Call by Value: a = %d, b = %d\n", a, b);
+}
+
+// Function for Call by Reference
+void swapReference(int *a, int *b)
+{
+    int temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int x = 10, y = 20;
+
+    printf("Before Call by Value: x = %d, y = %d\n", x, y);
+
+    swapValue(x, y);
+
+    printf("After Call by Value: x = %d, y = %d\n", x, y);
+
+    printf("\nBefore Call by Reference: x = %d, y = %d\n", x, y);
+
+    swapReference(&x, &y);
+
+    printf("After Call by Reference: x = %d, y = %d\n", x, y);
+
+    return 0;
+}
+
 # Output:
+<img width="513" height="217" alt="image" src="https://github.com/user-attachments/assets/e78ce7ae-1950-4402-8a50-79d971d3fbbe" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +121,47 @@
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+// Recursive function
+int fibonacci(int n)
+{
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter the number of terms: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Please enter a positive integer.");
+    }
+    else
+    {
+        printf("Fibonacci Series: ");
+
+        for (i = 0; i < n; i++)
+        {
+            printf("%d ", fibonacci(i));
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="377" height="132" alt="image" src="https://github.com/user-attachments/assets/400a1021-8db7-4bb1-ac03-3f43023c1a04" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +203,75 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+
+#include <stdio.h>
+
+// Recursive function to print even numbers
+void even(int lower, int upper)
+{
+    if (lower > upper)
+        return;
+
+    printf("%d ", lower);
+    even(lower + 2, upper);
+}
+
+// Recursive function to print odd numbers
+void odd(int lower, int upper)
+{
+    if (lower > upper)
+        return;
+
+    printf("%d ", lower);
+    odd(lower + 2, upper);
+}
+
+int main()
+{
+    int lower, upper, choice;
+
+    printf("Enter lower limit: ");
+    scanf("%d", &lower);
+
+    printf("Enter upper limit: ");
+    scanf("%d", &upper);
+
+    printf("1. Even Numbers\n");
+    printf("2. Odd Numbers\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    if (lower > upper)
+    {
+        printf("Invalid limits!");
+    }
+    else if (choice == 1)
+    {
+        if (lower % 2 != 0)
+            lower++;
+
+        printf("Even numbers: ");
+        even(lower, upper);
+    }
+    else if (choice == 2)
+    {
+        if (lower % 2 == 0)
+            lower++;
+
+        printf("Odd numbers: ");
+        odd(lower, upper);
+    }
+    else
+    {
+        printf("Invalid choice!");
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="326" height="196" alt="image" src="https://github.com/user-attachments/assets/ae78a90f-55b1-464e-a37a-5090b66ec171" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +313,52 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, i, sum = 0;
+    int *ptr;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Invalid number of elements!");
+        return 0;
+    }
+
+    // Dynamically allocate memory using calloc()
+    ptr = (int *)calloc(n, sizeof(int));
+
+    if (ptr == NULL)
+    {
+        printf("Memory allocation failed!");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &ptr[i]);
+        sum = sum + ptr[i];
+    }
+
+    printf("Sum of the integers = %d", sum);
+
+    // Free allocated memory
+    free(ptr);
+
+    return 0;
+}
+
 # Output:
+<img width="421" height="290" alt="image" src="https://github.com/user-attachments/assets/f39ad08e-3a32-4b19-b9e1-c16c96048ce2" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +394,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+// User-defined function to display array elements
+void display(int arr[], int n)
+{
+    int i;
+
+    printf("Array elements are: ");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+}
+
+int main()
+{
+    int arr[100], n, i;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100)
+    {
+        printf("Invalid array size!");
+        return 0;
+    }
+
+    printf("Enter %d integers:\n", n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    // Function call
+    display(arr, n);
+
+    return 0;
+}
+
 # Output:
+<img width="426" height="155" alt="image" src="https://github.com/user-attachments/assets/5cfba5ad-cfdf-4caa-98e1-c6fd29b295db" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
